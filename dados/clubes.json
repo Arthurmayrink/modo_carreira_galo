@@ -1,0 +1,246 @@
+{
+  "clubes": [
+    {
+      "id": "fla",
+      "nome": "Flamengo",
+      "forca": 83,
+      "estadio": "Maracanã",
+      "elencoBase": [
+        "Rossi",
+        "Léo Ortiz",
+        "Arrascaeta",
+        "Pedro"
+      ]
+    },
+    {
+      "id": "pal",
+      "nome": "Palmeiras",
+      "forca": 83,
+      "estadio": "Allianz Parque",
+      "elencoBase": [
+        "Weverton",
+        "Gustavo Gómez",
+        "Raphael Veiga",
+        "Estêvão"
+      ]
+    },
+    {
+      "id": "cam",
+      "nome": "Atlético-MG",
+      "forca": 80,
+      "estadio": "Arena MRV",
+      "elencoBase": [
+        "Everson",
+        "Arana",
+        "Lyanco",
+        "Alonso",
+        "Scarpa",
+        "Hulk"
+      ]
+    },
+    {
+      "id": "cru",
+      "nome": "Cruzeiro",
+      "forca": 79,
+      "estadio": "Mineirão",
+      "elencoBase": [
+        "Cássio",
+        "Fabrício Bruno",
+        "Matheus Pereira",
+        "Kaio Jorge"
+      ]
+    },
+    {
+      "id": "spfc",
+      "nome": "São Paulo",
+      "forca": 79,
+      "estadio": "Morumbi",
+      "elencoBase": [
+        "Rafael",
+        "Arboleda",
+        "Lucas Moura",
+        "Calleri"
+      ]
+    },
+    {
+      "id": "cor",
+      "nome": "Corinthians",
+      "forca": 78,
+      "estadio": "Neo Química Arena",
+      "elencoBase": [
+        "Hugo Souza",
+        "André Ramalho",
+        "Garro",
+        "Yuri Alberto"
+      ]
+    },
+    {
+      "id": "bah",
+      "nome": "Bahia",
+      "forca": 78,
+      "estadio": "Fonte Nova",
+      "elencoBase": [
+        "Marcos Felipe",
+        "Kanu",
+        "Éverton Ribeiro",
+        "Everaldo"
+      ]
+    },
+    {
+      "id": "flu",
+      "nome": "Fluminense",
+      "forca": 78,
+      "estadio": "Maracanã",
+      "elencoBase": [
+        "Fábio",
+        "Thiago Silva",
+        "Ganso",
+        "Germán Cano"
+      ]
+    },
+    {
+      "id": "gre",
+      "nome": "Grêmio",
+      "forca": 77,
+      "estadio": "Arena do Grêmio",
+      "elencoBase": [
+        "Marchesín",
+        "Kannemann",
+        "Cristaldo",
+        "Braithwaite"
+      ]
+    },
+    {
+      "id": "ath",
+      "nome": "Athletico-PR",
+      "forca": 77,
+      "estadio": "Ligga Arena",
+      "elencoBase": [
+        "Mycael",
+        "Thiago Heleno",
+        "Zapelli",
+        "Mastriani"
+      ]
+    },
+    {
+      "id": "san",
+      "nome": "Santos",
+      "forca": 77,
+      "estadio": "Vila Belmiro",
+      "elencoBase": [
+        "João Paulo",
+        "Gil",
+        "João Schmidt",
+        "Guilherme"
+      ]
+    },
+    {
+      "id": "for",
+      "nome": "Fortaleza",
+      "forca": 76,
+      "estadio": "Castelão",
+      "elencoBase": [
+        "João Ricardo",
+        "Tinga",
+        "Hércules",
+        "Lucero"
+      ]
+    },
+    {
+      "id": "bra",
+      "nome": "RB Bragantino",
+      "forca": 75,
+      "estadio": "Nabi Abi Chedid",
+      "elencoBase": [
+        "Cleiton",
+        "Lucas Cunha",
+        "Juninho Capixaba",
+        "Eduardo Sasha"
+      ]
+    },
+    {
+      "id": "vas",
+      "nome": "Vasco",
+      "forca": 75,
+      "estadio": "São Januário",
+      "elencoBase": [
+        "Léo Jardim",
+        "João Victor",
+        "Payet",
+        "Vegetti"
+      ]
+    },
+    {
+      "id": "cfc",
+      "nome": "Coritiba",
+      "forca": 74,
+      "estadio": "Couto Pereira",
+      "elencoBase": [
+        "Pedro Morisco",
+        "Sebastián Gómez",
+        "Josué",
+        "Matheus Frizzo"
+      ]
+    },
+    {
+      "id": "mir",
+      "nome": "Mirassol",
+      "forca": 74,
+      "estadio": "Maião",
+      "elencoBase": [
+        "Alex Muralha",
+        "Luiz Otávio",
+        "Danielzinho",
+        "Negueba"
+      ]
+    },
+    {
+      "id": "nov",
+      "nome": "Novorizontino",
+      "forca": 74,
+      "estadio": "Jorjão",
+      "elencoBase": [
+        "Jordi",
+        "Eduardo Brock",
+        "Rômulo",
+        "Neto Pessoa"
+      ]
+    },
+    {
+      "id": "juv",
+      "nome": "Juventude",
+      "forca": 74,
+      "estadio": "Alfredo Jaconi",
+      "elencoBase": [
+        "Jandrei",
+        "Alan Ruschel",
+        "Nenê",
+        "Gilberto"
+      ]
+    },
+    {
+      "id": "vil",
+      "nome": "Vila Nova",
+      "forca": 73,
+      "estadio": "Onésio Brasileiro Alvarenga",
+      "elencoBase": [
+        "Dênior",
+        "Janderson",
+        "Marquinhos Gabriel",
+        "Alessio da Cruz"
+      ]
+    },
+    {
+      "id": "ame",
+      "nome": "América-MG",
+      "forca": 72,
+      "estadio": "Independência",
+      "elencoBase": [
+        "Matheus Mendes",
+        "Éder",
+        "Benítez",
+        "Renato Marques"
+      ]
+    }
+  ]
+}

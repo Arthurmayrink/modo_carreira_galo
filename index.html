@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GALO MANAGER — Carreira Atlético-MG</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- TELA INICIAL -->
+  <div id="start-screen" class="start-screen">
+    <div class="start-card">
+      <h1>GALO MANAGER</h1>
+      <p class="subtitle">Gestão técnica, elenco, mercado, finanças e partidas do Atlético-MG.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3>Nova Carreira</h3>
+          <div class="form-group">
+            <label for="cfg-treinador-nome">Nome do Treinador</label>
+            <input type="text" id="cfg-treinador-nome" placeholder="Ex: Eduardo Dominguez" autocomplete="off" />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="cfg-treinador-nac">Nacionalidade</label>
+              <input type="text" id="cfg-treinador-nac" value="Brasil" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-treinador-idade">Idade</label>
+              <input type="number" id="cfg-treinador-idade" value="35" min="20" max="80" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cfg-treinador-perfil">Perfil do Treinador</label>
+            <select id="cfg-treinador-perfil">
+              <option value="Equilibrado">Equilibrado</option>
+              <option value="Ofensivo">Ofensivo</option>
+              <option value="Gestor de Vestiário">Gestor de Vestiário</option>
+              <option value="Formador">Formador</option>
+            </select>
+          </div>
+
+          <h4>Orçamento Inicial (Estilo FIFA)</h4>
+          <div class="form-group">
+            <label for="cfg-aporte-preset">Aporte Financeiro Inicial</label>
+            <select id="cfg-aporte-preset">
+              <option value="nenhum">Sem aporte extra (R$ 0)</option>
+              <option value="pequeno">Aporte moderado (+ R$ 15.000.000)</option>
+              <option value="medio">Investimento alto (+ R$ 45.000.000)</option>
+              <option value="mega">Projeto ambicioso (+ R$ 100.000.000)</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="cfg-aporte-personalizado">Valor Extra Opcional (R$)</label>
+              <input type="number" id="cfg-aporte-personalizado" placeholder="Ex: 25000000" min="0" step="500000" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-aporte-foco-transf">% p/ Transferências</label>
+              <select id="cfg-aporte-foco-transf">
+                <option value="0.3">30% Transferências / 70% Caixa</option>
+                <option value="0.5" selected>50% Transferências / 50% Caixa</option>
+                <option value="0.8">80% Transferências / 20% Caixa</option>
+              </select>
+            </div>
+          </div>
+
+          <h4>Competições Internacionais / Extras</h4>
+          <div class="checkbox-row">
+            <input type="checkbox" id="cfg-comp-liberta" checked />
+            <label for="cfg-comp-liberta">Copa Libertadores</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="cfg-comp-sula" />
+            <label for="cfg-comp-sula">Copa Sul-Americana</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="cfg-comp-recopa" />
+            <label for="cfg-comp-recopa">Recopa</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="cfg-comp-mundial" />
+            <label for="cfg-comp-mundial">Mundial de Clubes</label>
+          </div>
+
+          <button id="btn-iniciar-nova" class="btn btn-gold" style="width: 100%; margin-top: 12px;">
+            Iniciar Nova Carreira
+          </button>
+        </div>
+
+        <div>
+          <h3>Carreira Salva</h3>
+          <div id="save-slot-info" class="card" style="margin-bottom: 14px;"></div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button id="btn-carregar-save" class="btn btn-gold" disabled>Carregar Save</button>
+            <button id="btn-apagar-save" class="btn btn-danger" disabled>Apagar Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYOUT PRINCIPAL -->
+  <div id="app-layout" class="app-layout" style="display: none;">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h2>GALO MANAGER</h2>
+        <p id="sidebar-coach-info">Treinador: -</p>
+        <p id="sidebar-confianca" class="small-muted">Confiança Diretoria: -</p>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="calendario">Calendário</button>
+        <button class="nav-btn" data-view="noticias">
+          Notícias & Coletiva <span id="badge-noticias" class="badge-count" style="display: none;">!</span>
+        </button>
+        <button class="nav-btn" data-view="elenco">Elenco</button>
+        <button class="nav-btn" data-view="tatica">Tática</button>
+        <button class="nav-btn" data-view="partida">Partida</button>
+        <button class="nav-btn" data-view="base">Categorias de Base</button>
+        <button class="nav-btn" data-view="comissao">Comissão & Comparador</button>
+        <button class="nav-btn" data-view="mercado">
+          Mercado <span id="badge-propostas" class="badge-count" style="display: none;">0</span>
+        </button>
+        <button class="nav-btn" data-view="competicoes">Competições</button>
+        <button class="nav-btn" data-view="financeiro">Financeiro</button>
+        <button class="nav-btn" data-view="diretoria">Diretoria</button>
+        <button class="nav-btn" data-view="estatisticas">Estatísticas</button>
+        <button class="nav-btn" data-view="sistema">Sistema</button>
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-mobile-menu" class="btn btn-dark btn-sm mobile-only">☰ Menu</button>
+          <div><strong>Data:</strong> <span id="top-data">-</span></div>
+          <div><strong>Temp.:</strong> <span id="top-temporada">-</span></div>
+          <div><strong>Caixa:</strong> <span id="top-caixa">-</span></div>
+          <div><strong>Orçamento:</strong> <span id="top-orcamento">-</span></div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-avancar-dia" class="btn btn-dark btn-sm">Avançar 1 Dia</button>
+          <button id="btn-avancar-proximo" class="btn btn-gold btn-sm">Próximo Jogo ⏭</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="section-header">
+            <h2>Visão Geral</h2>
+            <span id="dash-janela-status" class="badge pos-GOL">Janela</span>
+          </div>
+          <div id="dash-kpis" class="grid-4" style="margin-bottom: 16px;"></div>
+          <div id="dash-proximo-jogo" class="card" style="margin-bottom: 16px;"></div>
+          <div class="grid-3">
+            <div id="dash-classificacao-resumo" class="card"></div>
+            <div id="dash-objetivos-resumo" class="card"></div>
+            <div id="dash-noticias-resumo" class="card"></div>
+          </div>
+        </section>
+
+        <!-- CALENDÁRIO -->
+        <section id="view-calendario" class="view-section">
+          <div class="section-header">
+            <h2>Calendário da Temporada</h2>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button id="cal-avancar-1" class="btn btn-dark btn-sm">+1 Dia</button>
+              <button id="cal-avancar-7" class="btn btn-dark btn-sm">+7 Dias</button>
+              <button id="cal-avancar-jogo" class="btn btn-gold btn-sm">Até o Próximo Jogo</button>
+            </div>
+          </div>
+          <div id="cal-resumo-mes" class="grid-3" style="margin-bottom: 16px;"></div>
+          <div class="card table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Competição</th>
+                  <th>Mandante</th>
+                  <th>Placar</th>
+                  <th>Visitante</th>
+                  <th>Estádio</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-calendario"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- NOTÍCIAS & COLETIVA -->
+        <section id="view-noticias" class="view-section">
+          <div class="section-header">
+            <h2>Notícias & Coletiva de Imprensa</h2>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Central de Notícias</div>
+              <div id="lista-noticias-completa"></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Sala de Imprensa</div>
+              <div id="painel-coletiva"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ELENCO -->
+        <section id="view-elenco" class="view-section">
+          <div class="section-header">
+            <h2>Elenco Principal</h2>
+            <button id="btn-abrir-add-jogador" class="btn btn-gold btn-sm">+ Adicionar Jogador</button>
+          </div>
+
+          <div class="card" style="margin-bottom: 16px;">
+            <div class="grid-4">
+              <div class="form-group">
+                <label for="filtro-elenco-pos">Setor</label>
+                <select id="filtro-elenco-pos">
+                  <option value="TODOS">Todos</option>
+                  <option value="GOL">Goleiros</option>
+                  <option value="DEF">Defensores</option>
+                  <option value="MEI">Meio-campistas</option>
+                  <option value="ATA">Atacantes</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="filtro-elenco-status">Status / Moral</label>
+                <select id="filtro-elenco-status">
+                  <option value="TODOS">Todos</option>
+                  <option value="disponivel">Disponível</option>
+                  <option value="lesionado">Lesionado</option>
+                  <option value="insatisfeitos">Moral &lt; 70%</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ordenar-elenco">Ordenar por</label>
+                <select id="ordenar-elenco">
+                  <option value="overall-desc">Overall (maior)</option>
+                  <option value="idade-asc">Idade (menor)</option>
+                  <option value="idade-desc">Idade (maior)</option>
+                  <option value="valor-desc">Valor (maior)</option>
+                  <option value="fisico-asc">Físico (menor)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="busca-elenco-nome">Buscar Atleta</label>
+                <input type="text" id="busca-elenco-nome" placeholder="Nome do jogador..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="card table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jogador</th>
+                  <th>Pos</th>
+                  <th>Idade</th>
+                  <th>OVR / POT</th>
+                  <th>Físico</th>
+                  <th>Moral</th>
+                  <th>Status</th>
+                  <th>Salário</th>
+                  <th>Valor</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-elenco"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TÁTICA -->
+        <section id="view-tatica" class="view-section">
+          <div class="section-header">
+            <h2>Prancheta Tática</h2>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <strong id="tatica-forca-entrosamento" style="color: var(--gold-light);">Força: - | Entrosamento: -</strong>
+              <button id="btn-auto-escalar" class="btn btn-gold btn-sm">Auto Escalar</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 16px;">
+            <div class="grid-4">
+              <div class="form-group">
+                <label for="tac-formacao">Formação</label>
+                <select id="tac-formacao">
+                  <option value="4-3-3">4-3-3</option>
+                  <option value="4-2-3-1">4-2-3-1</option>
+                  <option value="4-4-2">4-4-2</option>
+                  <option value="3-5-2">3-5-2</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tac-mentalidade">Mentalidade</label>
+                <select id="tac-mentalidade">
+                  <option value="Defensiva">Defensiva</option>
+                  <option value="Equilibrada">Equilibrada</option>
+                  <option value="Ofensiva">Ofensiva</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tac-estilo">Estilo de Jogo</label>
+                <select id="tac-estilo">
+                  <option value="Posse de Bola">Posse de Bola</option>
+                  <option value="Contra-Ataque">Contra-Ataque</option>
+                  <option value="Jogo Direto">Jogo Direto</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tac-pressao">Pressão / Linha</label>
+                <div style="display: flex; gap: 6px;">
+                  <select id="tac-pressao">
+                    <option value="Baixa">Pressão Baixa</option>
+                    <option value="Média">Pressão Média</option>
+                    <option value="Alta">Pressão Alta</option>
+                  </select>
+                  <select id="tac-linha">
+                    <option value="Baixa">Linha Baixa</option>
+                    <option value="Média">Linha Média</option>
+                    <option value="Alta">Linha Alta</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 16px;">
+            <div class="card">
+              <div class="card-title">Campo (Clique em um jogador para trocar)</div>
+              <div id="campo-tatico" class="pitch"></div>
+            </div>
+
+            <div>
+              <div class="card" style="margin-bottom: 16px;">
+                <div class="card-title">Liderança e Bolas Paradas</div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="tac-capitao">Capitão</label>
+                    <select id="tac-capitao"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="tac-penalti">Cobrador de Pênalti</label>
+                    <select id="tac-penalti"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="tac-falta">Cobrador de Falta</label>
+                    <select id="tac-falta"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="tac-escanteio">Cobrador de Escanteio</label>
+                    <select id="tac-escanteio"></select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card table-responsive">
+                <div class="card-title">Banco de Reservas</div>
+                <div id="lista-reservas"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PARTIDA -->
+        <section id="view-partida" class="view-section">
+          <div class="section-header">
+            <h2>Central de Partida</h2>
+            <span id="partida-competicao-label" class="badge pos-GOL">-</span>
+          </div>
+
+          <div id="painel-sem-jogo" class="card" style="text-align: center; padding: 32px;">
+            <p style="margin-bottom: 14px; color: var(--text-secondary);">Não há partida agendada para hoje.</p>
+            <button id="btn-ir-proximo-jogo-view" class="btn btn-gold">Avançar até o Próximo Jogo</button>
+          </div>
+
+          <div id="painel-match-engine" style="display: none;">
+            <div class="card scoreboard" style="margin-bottom: 16px;">
+              <div>
+                <h3 id="me-home-name">Mandante</h3>
+                <p id="me-home-info" class="small-muted">-</p>
+              </div>
+              <div style="text-align: center;">
+                <div id="me-clock" class="match-clock">PRÉ-JOGO</div>
+                <div id="me-score" class="match-score">0 x 0</div>
+              </div>
+              <div style="text-align: right;">
+                <h3 id="me-away-name">Visitante</h3>
+                <p id="me-away-info" class="small-muted">-</p>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 16px;">
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button id="btn-me-iniciar" class="btn btn-gold btn-sm">Iniciar Partida</button>
+                <button id="btn-me-avancar-15" class="btn btn-dark btn-sm">+15 Minutos</button>
+                <button id="btn-me-2tempo" class="btn btn-gold btn-sm" style="display: none;">Iniciar 2º Tempo</button>
+                <button id="btn-me-tatica-rapida" class="btn btn-dark btn-sm">Substituir</button>
+                <button id="btn-me-finalizar" class="btn btn-dark btn-sm">Simular até o Fim</button>
+                <button id="btn-me-encerrar" class="btn btn-success btn-sm" style="display: none;">Encerrar e Salvar</button>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="card">
+                <div class="card-title">Lance a Lance</div>
+                <div id="me-commentary" class="commentary-box"></div>
+              </div>
+              <div class="card">
+                <div class="card-title">Estatísticas da Partida</div>
+                <div id="me-stats"></div>
+              </div>
+              <div class="card">
+                <div class="card-title">Em Campo & Notas</div>
+                <div id="me-lineups" style="font-size: 12.5px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CATEGORIAS DE BASE -->
+        <section id="view-base" class="view-section">
+          <div class="section-header">
+            <h2>Categorias de Base (Sub-20)</h2>
+            <button id="btn-observar-base" class="btn btn-gold btn-sm">Observar Talento (R$ 500k)</button>
+          </div>
+          <div class="card table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Atleta</th>
+                  <th>Idade</th>
+                  <th>Pos</th>
+                  <th>OVR</th>
+                  <th>POT</th>
+                  <th>Relatório</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-base"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- COMISSÃO & COMPARADOR -->
+        <section id="view-comissao" class="view-section">
+          <div class="section-header">
+            <h2>Comissão Técnica & Comparador</h2>
+          </div>
+          <div class="grid-2" style="margin-bottom: 16px;">
+            <div id="comissao-analise-elenco" class="card"></div>
+            <div id="comissao-sugestoes" class="card"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Comparador de Jogadores</div>
+            <div class="grid-2" style="margin-bottom: 14px;">
+              <div class="form-group">
+                <label for="comp-jogador-a">Jogador A</label>
+                <select id="comp-jogador-a"></select>
+              </div>
+              <div class="form-group">
+                <label for="comp-jogador-b">Jogador B</label>
+                <select id="comp-jogador-b"></select>
+              </div>
+            </div>
+            <div id="resultado-comparacao" class="table-responsive"></div>
+          </div>
+        </section>
+
+        <!-- MERCADO -->
+        <section id="view-mercado" class="view-section">
+          <div class="section-header">
+            <h2>Mercado da Bola</h2>
+            <span id="mercado-janela-badge" class="badge pos-GOL">Janela</span>
+          </div>
+
+          <div class="tabs" style="margin-bottom: 16px;">
+            <button class="btn btn-dark btn-sm active" data-mkt-tab="buscar">Buscar Jogadores</button>
+            <button class="btn btn-dark btn-sm" data-mkt-tab="livres">Jogadores Livres</button>
+            <button class="btn btn-dark btn-sm" data-mkt-tab="propostas">
+              Propostas Recebidas <span id="tab-prop-count">(0)</span>
+            </button>
+            <button class="btn btn-dark btn-sm" data-mkt-tab="andamento">Em Andamento</button>
+          </div>
+
+          <div id="mkt-tab-buscar">
+            <div class="card" style="margin-bottom: 16px;">
+              <div class="grid-4">
+                <div class="form-group">
+                  <label for="mkt-filtro-pos">Posição</label>
+                  <select id="mkt-filtro-pos">
+                    <option value="TODOS">Todas</option>
+                    <option value="GOL">GOL</option>
+                    <option value="ZAG">ZAG</option>
+                    <option value="LD">LD</option>
+                    <option value="LE">LE</option>
+                    <option value="VOL">VOL</option>
+                    <option value="MC">MC</option>
+                    <option value="MEI">MEI</option>
+                    <option value="PE">PE</option>
+                    <option value="PD">PD</option>
+                    <option value="ATA">ATA</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="mkt-filtro-ovr">Overall Mínimo</label>
+                  <input type="number" id="mkt-filtro-ovr" value="65" min="50" max="95" />
+                </div>
+                <div class="form-group">
+                  <label for="mkt-filtro-preco">Valor Máximo (R$ Milhões)</label>
+                  <input type="number" id="mkt-filtro-preco" value="100" min="0" max="300" />
+                </div>
+                <div class="form-group">
+                  <label for="mkt-filtro-idade">Idade Máxima</label>
+                  <input type="number" id="mkt-filtro-idade" value="40" min="16" max="45" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jogador</th>
+                    <th>Clube</th>
+                    <th>Pos</th>
+                    <th>Idade</th>
+                    <th>OVR</th>
+                    <th>Interesse</th>
+                    <th>Valor</th>
+                    <th>Salário</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-mercado"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="mkt-tab-livres" style="display: none;">
+            <div class="card table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jogador</th>
+                    <th>Pos</th>
+                    <th>Idade</th>
+                    <th>OVR</th>
+                    <th>Salário Pedido</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-livres"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="mkt-tab-propostas" style="display: none;">
+            <div id="lista-propostas-recebidas"></div>
+          </div>
+
+          <div id="mkt-tab-andamento" style="display: none;">
+            <div class="card">
+              <div id="lista-negociacoes-andamento"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- COMPETIÇÕES -->
+        <section id="view-competicoes" class="view-section">
+          <div class="section-header">
+            <h2>Competições</h2>
+            <select id="select-competicao-ativa" style="max-width: 280px;"></select>
+          </div>
+          <div id="conteudo-competicao"></div>
+        </section>
+
+        <!-- FINANCEIRO -->
+        <section id="view-financeiro" class="view-section">
+          <div class="section-header">
+            <h2>Gestão Financeira</h2>
+            <button id="btn-ajustar-orcamento" class="btn btn-gold btn-sm">+R$ 5M p/ Transferências</button>
+          </div>
+          <div id="fin-kpis" class="grid-4" style="margin-bottom: 16px;"></div>
+          <div id="fin-balanco-mensal" class="card" style="margin-bottom: 16px;"></div>
+          <div class="card table-responsive">
+            <div class="card-title">Extrato de Movimentações</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Descrição</th>
+                  <th>Categoria</th>
+                  <th>Valor</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-financas-historico"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- DIRETORIA -->
+        <section id="view-diretoria" class="view-section">
+          <div class="section-header">
+            <h2>Diretoria & Objetivos</h2>
+            <button id="btn-reuniao-diretoria" class="btn btn-gold btn-sm">Reunião com a Diretoria</button>
+          </div>
+          <div id="dir-kpis" class="grid-3" style="margin-bottom: 16px;"></div>
+          <div class="card">
+            <div class="card-title">Metas da Temporada</div>
+            <div id="dir-lista-objetivos"></div>
+          </div>
+        </section>
+
+        <!-- ESTATÍSTICAS -->
+        <section id="view-estatisticas" class="view-section">
+          <div class="section-header">
+            <h2>Estatísticas & Recordes</h2>
+          </div>
+          <div id="stats-gerais-clube" class="grid-4" style="margin-bottom: 16px;"></div>
+          <div class="grid-2" style="margin-bottom: 16px;">
+            <div id="stats-artilharia-clube" class="card"></div>
+            <div id="stats-recordes-clube" class="card"></div>
+          </div>
+          <div id="stats-historico-temporadas" class="card table-responsive"></div>
+        </section>
+
+        <!-- SISTEMA -->
+        <section id="view-sistema" class="view-section">
+          <div class="section-header">
+            <h2>Sistema & Configurações</h2>
+          </div>
+          <div class="card" style="margin-bottom: 16px;">
+            <div class="card-title">Status de Salvamento</div>
+            <p id="sys-save-status" style="font-size: 13px; color: var(--text-secondary);">Nenhuma operação recente.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Competições Ativas na Temporada</div>
+            <div id="sys-edit-competicoes"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modal-backdrop" class="modal-backdrop" style="display: none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close" class="btn btn-dark btn-sm">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    function abrirModal(titulo, htmlConteudo) {
+      document.getElementById("modal-title").textContent = titulo;
+      document.getElementById("modal-body").innerHTML = htmlConteudo;
+      document.getElementById("modal-backdrop").style.display = "flex";
+    }
+
+    function fecharModal() {
+      document.getElementById("modal-backdrop").style.display = "none";
+    }
+
+    function mostrarToast(msg) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    document.getElementById("modal-close").addEventListener("click", fecharModal);
+    document.getElementById("modal-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modal-backdrop") fecharModal();
+    });
+  </script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

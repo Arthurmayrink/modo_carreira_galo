@@ -1,0 +1,105 @@
+{
+  "financasIniciais": {
+    "saldoCaixa": 45000000,
+    "orcamentoTransferencias": 18000000,
+    "folhaSalarialMensal": 11500000,
+    "patrocinioMensal": 13000000,
+    "custoOperacionalMensal": 2500000
+  },
+  "diretoria": {
+    "confianca": 80,
+    "aprovacaoTorcida": 82,
+    "pressao": 20,
+    "objetivos": [
+      {
+        "titulo": "Classificar à fase de grupos / mata-mata da Copa Libertadores",
+        "competicao": "Copa Libertadores",
+        "prioridade": "Alta",
+        "status": "Em andamento"
+      },
+      {
+        "titulo": "Brigrar pelo G-4 do Campeonato Brasileiro",
+        "competicao": "Campeonato Brasileiro",
+        "prioridade": "Alta",
+        "status": "Em andamento"
+      },
+      {
+        "titulo": "Alcançar ao menos as semifinais da Copa do Brasil",
+        "competicao": "Copa do Brasil",
+        "prioridade": "Média",
+        "status": "Em andamento"
+      },
+      {
+        "titulo": "Utilizar atletas da base no elenco principal",
+        "competicao": "Elenco e Base",
+        "prioridade": "Média",
+        "status": "Em andamento"
+      }
+    ]
+  },
+  "recordes": {
+    "maiorGoleada": "Atlético-MG 9 x 2 (Histórico do Clube)",
+    "maiorSequenciaVitorias": 10,
+    "maiorArtilheiro": "Reinaldo (255 gols)",
+    "maiorContratacao": "Paulista / Negociação Histórica",
+    "maiorVenda": "Savinho / Transferência Internacional"
+  },
+  "historicoCampeoes": {
+    "Campeonato Mineiro": [
+      {
+        "ano": 2024,
+        "campeao": "Atlético-MG"
+      },
+      {
+        "ano": 2025,
+        "campeao": "Atlético-MG"
+      },
+      {
+        "ano": 2026,
+        "campeao": "Atlético-MG"
+      }
+    ],
+    "Campeonato Brasileiro": [
+      {
+        "ano": 2024,
+        "campeao": "Botafogo"
+      },
+      {
+        "ano": 2025,
+        "campeao": "Palmeiras"
+      },
+      {
+        "ano": 2026,
+        "campeao": "Flamengo"
+      }
+    ],
+    "Copa do Brasil": [
+      {
+        "ano": 2024,
+        "campeao": "Flamengo"
+      },
+      {
+        "ano": 2025,
+        "campeao": "Cruzeiro"
+      },
+      {
+        "ano": 2026,
+        "campeao": "Atlético-MG"
+      }
+    ],
+    "Copa Libertadores": [
+      {
+        "ano": 2024,
+        "campeao": "Botafogo"
+      },
+      {
+        "ano": 2025,
+        "campeao": "Flamengo"
+      },
+      {
+        "ano": 2026,
+        "campeao": "Palmeiras"
+      }
+    ]
+  }
+}
